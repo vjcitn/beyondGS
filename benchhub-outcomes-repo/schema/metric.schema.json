@@ -1,0 +1,14 @@
+{
+  "$id": "metric.schema.json",
+  "title": "Metric",
+  "type": "object",
+  "required": ["metricID", "metricName", "description", "direction"],
+  "properties": {
+    "metricID": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "metricName": {"type": "string"},
+    "description": {"type": "string", "minLength": 10},
+    "direction": {"type": "string", "enum": ["higher_better", "lower_better"]},
+    "category": {"type": "string"}
+  },
+  "additionalProperties": false
+}

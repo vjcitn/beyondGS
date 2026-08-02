@@ -1,0 +1,22 @@
+{
+  "$id": "dataset_task_metric.schema.json",
+  "title": "DatasetTaskMetric (outcomes record)",
+  "type": "object",
+  "required": ["recordID", "datasetID", "taskID", "evidenceID", "metricID", "method", "result", "submittedBy", "submittedDate"],
+  "properties": {
+    "recordID": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "datasetID": {"type": "string"},
+    "taskID": {"type": "string"},
+    "evidenceID": {"type": "string"},
+    "metricID": {"type": "string"},
+    "method": {"type": "string"},
+    "methodVersion": {"type": "string"},
+    "result": {"type": "number"},
+    "submittedBy": {"type": "string", "format": "email"},
+    "submittedDate": {"type": "string", "format": "date"},
+    "sessionInfoURL": {"type": "string", "format": "uri"},
+    "sourcePR": {"type": "string"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

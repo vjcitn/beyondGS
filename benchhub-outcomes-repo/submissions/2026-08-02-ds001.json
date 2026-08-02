@@ -1,0 +1,54 @@
+{
+  "submissionID": "sub-2026-08-02-001",
+  "submittedBy": "researcher@uni.edu",
+  "submittedDate": "2026-08-02",
+  "isCorrection": false,
+  "dataset": {
+    "datasetID": "DS001",
+    "dataType": "scRNA-seq",
+    "technology": "10x Chromium",
+    "description": "PBMC dataset with ground-truth cell type labels from FACS sorting.",
+    "source": "GEO",
+    "sourceAccession": "GSE999999",
+    "sourceURL": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE999999",
+    "submittedBy": "researcher@uni.edu",
+    "dateAdded": "2026-08-02"
+  },
+  "task": {
+    "taskID": "T-CELLTYPE-001",
+    "datasetID": "DS001",
+    "taskType": "cell type annotation",
+    "description": "Classify cells into 8 FACS-sorted immune cell types."
+  },
+  "evidence": {
+    "evidenceID": "EV001",
+    "datasetID": "DS001",
+    "taskID": "T-CELLTYPE-001",
+    "evidenceType": "cell type",
+    "description": "FACS-sorted ground truth labels.",
+    "source": "GSE999999 supplementary table"
+  },
+  "metric": {
+    "metricID": "ARI",
+    "metricName": "Adjusted Rand Index",
+    "description": "Agreement between predicted and ground-truth clusters.",
+    "direction": "higher_better",
+    "category": "clustering"
+  },
+  "outcomes": [
+    {
+      "recordID": "REC-DS001-T1-ARI-scran",
+      "datasetID": "DS001",
+      "taskID": "T-CELLTYPE-001",
+      "evidenceID": "EV001",
+      "metricID": "ARI",
+      "method": "scran",
+      "methodVersion": "1.34.0",
+      "result": 0.82,
+      "submittedBy": "researcher@uni.edu",
+      "submittedDate": "2026-08-02",
+      "sessionInfoURL": "https://gist.github.com/researcher/abc123",
+      "sourcePR": ""
+    }
+  ]
+}

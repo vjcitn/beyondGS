@@ -1,0 +1,19 @@
+{
+  "$id": "dataset.schema.json",
+  "title": "Dataset",
+  "type": "object",
+  "required": ["datasetID", "dataType", "technology", "description", "source", "sourceAccession", "submittedBy", "dateAdded"],
+  "properties": {
+    "datasetID": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "dataType": {"type": "string"},
+    "technology": {"type": "string"},
+    "description": {"type": "string", "minLength": 10},
+    "source": {"type": "string", "enum": ["FigShare", "GEO", "ExperimentHub", "Other"]},
+    "sourceAccession": {"type": "string"},
+    "sourceURL": {"type": "string", "format": "uri"},
+    "submittedBy": {"type": "string", "format": "email"},
+    "dateAdded": {"type": "string", "format": "date"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

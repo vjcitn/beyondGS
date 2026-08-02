@@ -1,0 +1,13 @@
+{
+  "$id": "dataset_task.schema.json",
+  "title": "DatasetTask",
+  "type": "object",
+  "required": ["taskID", "datasetID", "taskType", "description"],
+  "properties": {
+    "taskID": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "datasetID": {"type": "string"},
+    "taskType": {"type": "string"},
+    "description": {"type": "string", "minLength": 10}
+  },
+  "additionalProperties": false
+}

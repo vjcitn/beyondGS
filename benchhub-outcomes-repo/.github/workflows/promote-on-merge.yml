@@ -1,0 +1,57 @@
+name: Promote submissions and tag data release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "submissions/*.json"
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install jsonschema pandas
+
+      - name: Re-validate before promoting (defense in depth)
+        run: python scripts/validate_submission.py
+
+      - name: Promote submissions into canonical tables
+        run: python scripts/promote_submission.py
+
+      - name: Commit updated tables
+        run: |
+          git config user.name "benchhub-bot"
+          git config user.email "benchhub-bot@users.noreply.github.com"
+          git add data/ submissions/
+          git commit -m "Promote submission(s) [skip ci]" || echo "Nothing to commit"
+          git push
+
+      - name: Tag data release
+        run: |
+          TAG="data-$(date +%Y.%m.%d)-${GITHUB_SHA::7}"
+          git tag "$TAG"
+          git push origin "$TAG"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "data-${{ github.run_id }}"
+          generate_release_notes: true
+          files: |
+            data/dataset.csv
+            data/dataset_task.csv
+            data/dataset_evidence.csv
+            data/metric.csv
+            data/dataset_task_metric.csv

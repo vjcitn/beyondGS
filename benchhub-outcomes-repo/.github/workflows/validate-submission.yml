@@ -1,0 +1,36 @@
+name: Validate Trio submission
+
+on:
+  pull_request:
+    paths:
+      - "submissions/**"
+      - "schema/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install jsonschema pandas
+
+      - name: Run schema + referential integrity checks
+        id: validate
+        run: |
+          python scripts/validate_submission.py | tee validation_output.txt
+
+      - name: Post validation summary
+        if: always()
+        run: cat validation_output.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Reject PRs that touch canonical data/ directly
+        run: |
+          if git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -q '^data/'; then
+            echo "PRs must not modify data/*.csv directly. Add a bundle under submissions/ instead; canonical tables are only updated by the promote workflow on merge." >&2
+            exit 1
+          fi

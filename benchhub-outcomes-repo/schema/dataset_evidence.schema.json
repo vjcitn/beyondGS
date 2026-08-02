@@ -1,0 +1,15 @@
+{
+  "$id": "dataset_evidence.schema.json",
+  "title": "DatasetEvidence",
+  "type": "object",
+  "required": ["evidenceID", "datasetID", "taskID", "evidenceType", "description"],
+  "properties": {
+    "evidenceID": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "datasetID": {"type": "string"},
+    "taskID": {"type": "string"},
+    "evidenceType": {"type": "string"},
+    "description": {"type": "string", "minLength": 10},
+    "source": {"type": "string"}
+  },
+  "additionalProperties": false
+}

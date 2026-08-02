@@ -1,0 +1,23 @@
+{
+  "$id": "submission_bundle.schema.json",
+  "title": "Trio submission bundle (replaces Submission_Master row)",
+  "type": "object",
+  "required": ["submissionID", "submittedBy", "submittedDate", "dataset", "outcomes"],
+  "properties": {
+    "submissionID": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "submittedBy": {"type": "string", "format": "email"},
+    "submittedDate": {"type": "string", "format": "date"},
+    "isCorrection": {"type": "boolean", "default": false},
+    "correctionOf": {"type": "string"},
+    "dataset": {"$ref": "dataset.schema.json"},
+    "task": {"$ref": "dataset_task.schema.json"},
+    "evidence": {"$ref": "dataset_evidence.schema.json"},
+    "metric": {"$ref": "metric.schema.json"},
+    "outcomes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "dataset_task_metric.schema.json"}
+    }
+  },
+  "additionalProperties": false
+}
